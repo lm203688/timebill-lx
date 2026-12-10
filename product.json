@@ -1,0 +1,53 @@
+{
+  "name": "TimeBill",
+  "shortName": "TimeBill",
+  "tagline": "Local time tracking and invoice draft builder",
+  "description": "Track time per project and client (timer or manual entry), set an hourly or fixed rate, total hours and billable amount, then hand the draft to your invoice tool. Export CSV. No servers, no accounts, no telemetry.",
+  "theme": "#2563eb",
+  "category": "Productivity",
+  "price": "19",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "New projects (up to 3/month) + AI rate suggestions (up to 20/month)", "aiLimit": "up to 20 AI rate suggestions per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$19 once" },
+  "features": [
+    "Project and client time tracking with a live timer",
+    "Manual time entry (project, client, date, hours, note)",
+    "Hourly or fixed project rate",
+    "Per-project hours and billable total",
+    "AI rate suggestion from a short scope note (your own key)",
+    "CSV export and hand-off to your invoice tool"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV" },
+    { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "TimeBill vs time-tracking SaaS",
+    "headers": ["TimeBill", "Time-tracking SaaS"],
+    "rows": [
+      ["$19 once", "$10–30+/month (typical subscription)"],
+      ["Timer + manual entry, local", "Team timesheets + payroll"],
+      ["Export CSV, no team account", "Per-user cloud account required"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it create invoices?", "a": "No. v1 tracks time and totals billable amounts, then hands the draft to your invoice tool (InvoiceKit). It does not create or send invoices." },
+    { "q": "Where are my time entries stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your time entries never leave your device." },
+    { "q": "Does it use AI?", "a": "Optionally — rate suggestions with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$19 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first time tracking + BYOK rate suggestions, with a clean hand-off to your invoice tool.",
+  "keywords": ["time", "time tracking", "timer", "timesheet", "billing", "invoice", "freelance", "hours", "rate", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "TimeBill: local time tracking and invoice draft builder, $19 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "InvoiceKit (invoice and payment tracking)", "url": "", "note": "link added at release" },
+    { "name": "ReceiptSnap (expense receipts)", "url": "", "note": "link added at release" }
+  ]
+}
