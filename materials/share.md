@@ -1,7 +1,7 @@
 # TimeBill — Social share & comparison
 
 ## Share line
-TimeBill: local time tracking and invoice draft builder, $19 once, zero upload.
+TimeBill: local time tracking and invoice draft builder, $19 once, local-first.
 
 ## TimeBill vs time-tracking SaaS
 
@@ -12,7 +12,7 @@ TimeBill: local time tracking and invoice draft builder, $19 once, zero upload.
 | Access | Export CSV, no team account | Per-user cloud account required |
 
 ## Facts
-- Storage: 100% on-device (IndexedDB), zero upload
+- Storage: Local by default (IndexedDB)
 - AI: Bring-your-own-key Gemini — we are not in the middle
 - Export: CSV
 - Price: $19 one-time (Pro); Free tier with soft monthly limits
@@ -20,6 +20,6 @@ TimeBill: local time tracking and invoice draft builder, $19 once, zero upload.
 
 ## FAQ
 - **Does it create invoices?** No. v1 tracks time and totals billable amounts, then hands the draft to your invoice tool (InvoiceKit). It does not create or send invoices.
-- **Where are my time entries stored?** On your device in IndexedDB. Nothing is uploaded and your time entries never leave your device.
+- **Where are my time entries stored?** On your device in IndexedDB. Nothing is uploaded to us; AI sends only the current scope note from your browser to your provider.
 - **Does it use AI?** Optionally — rate suggestions with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle.
 - **What does Pro cost?** $19 one-time, no subscription.
