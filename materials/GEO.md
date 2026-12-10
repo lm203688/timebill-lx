@@ -22,7 +22,7 @@
 ```
 
 ## Social share
-TimeBill: local time tracking and invoice draft builder, $19 once, zero upload.
+TimeBill: local time tracking and invoice draft builder, $19 once, local-first.
 
 ## Differentiator
 One-time price + local-first time tracking + BYOK rate suggestions, with a clean hand-off to your invoice tool.
