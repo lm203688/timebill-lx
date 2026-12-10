@@ -20,7 +20,7 @@
     "CSV export and hand-off to your invoice tool"
   ],
   "facts": [
-    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
     { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
     { "label": "Export", "value": "CSV" },
     { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
@@ -37,14 +37,14 @@
   },
   "faq": [
     { "q": "Does it create invoices?", "a": "No. v1 tracks time and totals billable amounts, then hands the draft to your invoice tool (InvoiceKit). It does not create or send invoices." },
-    { "q": "Where are my time entries stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your time entries never leave your device." },
+    { "q": "Where are my time entries stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; AI sends only the current scope note from your browser to your provider." },
     { "q": "Does it use AI?", "a": "Optionally — rate suggestions with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
     { "q": "What does Pro cost?", "a": "$19 one-time, no subscription." }
   ],
   "differentiator": "One-time price + local-first time tracking + BYOK rate suggestions, with a clean hand-off to your invoice tool.",
   "keywords": ["time", "time tracking", "timer", "timesheet", "billing", "invoice", "freelance", "hours", "rate", "local", "privacy"],
   "jsonldType": "SoftwareApplication",
-  "social": "TimeBill: local time tracking and invoice draft builder, $19 once, zero upload.",
+  "social": "TimeBill: local time tracking and invoice draft builder, $19 once, local-first.",
   "ai": "Google Gemini (bring your own key)",
   "crossLinks": [
     { "name": "InvoiceKit (invoice and payment tracking)", "url": "", "note": "link added at release" },
