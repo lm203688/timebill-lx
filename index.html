@@ -30,71 +30,7 @@
     <p class="muted">TimeBill — Local time tracking and invoice draft builder. All data stays on your device.</p>
   </footer>
 
-  <script>window.PRODUCT_CONFIG = {
-  "name": "TimeBill",
-  "modules": [
-    "db",
-    "stats",
-    "csv-export",
-    "gemini-extract",
-    "settings",
-    "limit",
-    "timebill"
-  ],
-  "primaryTab": "timebill",
-  "modulesCfg": {
-    "db": {
-      "name": "timebill",
-      "version": 1,
-      "stores": [
-        {
-          "name": "time_entries",
-          "keyPath": "id",
-          "autoIncrement": true,
-          "indexes": [
-            { "name": "project", "keyPath": "project" },
-            { "name": "createdAt", "keyPath": "createdAt" }
-          ]
-        }
-      ]
-    },
-    "stats": {
-      "source": "time_entries",
-      "metrics": [
-        { "key": "hours", "label": "Total hours", "op": "sum", "field": "hours" },
-        { "key": "amount", "label": "Billable", "op": "sum", "field": "amount" },
-        { "key": "count", "label": "Entries", "op": "count" }
-      ],
-      "table": { "title": "By project", "columns": ["Project", "Hours", "Amount"], "rows": "cat", "groupBy": "project", "sumField": "amount" }
-    },
-    "csv-export": {
-      "columns": ["project", "client", "date", "hours", "rate", "amount", "note", "createdAt"],
-      "source": "time_entries",
-      "fileName": "timebill-entries.csv",
-      "jsonFileName": "timebill-entries.json"
-    },
-    "settings": {
-      "storageKey": "timebill_ai_key",
-      "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
-      ]
-    },
-    "limit": { "prefix": "timebill_ai_", "max": 20 }
-  },
-  "ai": {
-    "prompt": "You are a JSON-returning assistant. Follow the instruction and respond with JSON only.",
-    "required": ["rate"],
-    "mock": { "rate": 65, "reason": "Based on scope and a mid-market rate for this kind of work." }
-  },
-  "about": {
-    "name": "TimeBill",
-    "body": "<p>TimeBill is a local time tracking and invoice draft builder for freelancers and small studios. Track time per project and client with a timer or manual entry, set an hourly or fixed rate, and total hours plus billable amount per project. Hand the summary to your invoice tool (or export CSV). AI can suggest a rate from a short scope note. No servers, no accounts, no telemetry — your time entries stay on your device.</p><h3>AI</h3><p>Rate suggestions use a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 3 new projects per month and 20 AI rate suggestions per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 tracks time and totals billable amounts. Invoice drafts are handed off to your invoice tool (InvoiceKit) — TimeBill does not create invoices itself.</p>"
-  },
-  "vendorFsrs": false
-};
-</script>
+  <script>window.PRODUCT_CONFIG = {"name":"TimeBill","modules":["pro","db","stats","csv-export","gemini-extract","settings","limit","timebill"],"primaryTab":"timebill","modulesCfg":{"db":{"name":"timebill","version":1,"stores":[{"name":"time_entries","keyPath":"id","autoIncrement":true,"indexes":[{"name":"project","keyPath":"project"},{"name":"createdAt","keyPath":"createdAt"}]}]},"stats":{"source":"time_entries","metrics":[{"key":"hours","label":"Total hours","op":"sum","field":"hours"},{"key":"amount","label":"Billable","op":"sum","field":"amount"},{"key":"count","label":"Entries","op":"count"}],"table":{"title":"By project","columns":["Project","Hours","Amount"],"rows":"cat","groupBy":"project","sumField":"amount"}},"csv-export":{"columns":["project","client","date","hours","rate","amount","note","createdAt"],"source":"time_entries","fileName":"timebill-entries.csv","jsonFileName":"timebill-entries.json"},"settings":{"storageKey":"timebill_ai_key","providers":[{"id":"gemini","label":"Gemini","supported":true},{"id":"openai","label":"OpenAI","supported":false},{"id":"anthropic","label":"Anthropic","supported":false}]},"limit":{"prefix":"timebill_ai_","max":20}},"ai":{"prompt":"You are a JSON-returning assistant. Follow the instruction and respond with JSON only.","required":["rate"],"mock":{"rate":65,"reason":"Based on scope and a mid-market rate for this kind of work."}},"about":{"name":"TimeBill","body":"<p>TimeBill is a local time tracking and invoice draft builder for freelancers and small studios. Track time per project and client with a timer or manual entry, set an hourly or fixed rate, and total hours plus billable amount per project. Hand the summary to your invoice tool (or export CSV). AI can suggest a rate from a short scope note. No servers, no accounts, no telemetry — your time entries stay on your device.</p><h3>AI</h3><p>Rate suggestions use a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 3 new projects per month and 20 AI rate suggestions per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 tracks time and totals billable amounts. Invoice drafts are handed off to your invoice tool (InvoiceKit) — TimeBill does not create invoices itself.</p>"},"vendorFsrs":false,"buyoutLink":"https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8npmm05abd30kd1xcr4d2","proKey":"timebill","proPrice":"$19"};</script>
   <script type="module" src="js/boot.js"></script>
 </body>
 </html>
