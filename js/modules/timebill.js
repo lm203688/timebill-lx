@@ -48,8 +48,8 @@ export function makeTimeBill(config, ctx) {
     if (!isFinite(hours) || hours <= 0) return { ok: false, error: 'Enter hours greater than zero.' };
     const existing = await projectNames();
     if (!existing.includes(project)) {
-      if (!manualLimit.canUse()) {
-        return { ok: false, error: 'New-project limit reached for this month (up to ' + manualLimit.max + '). Pro removes the limit — coming soon.' };
+      if (!ctx.pro.isPro() && !manualLimit.canUse()) {
+        return { ok: false, error: 'New-project limit reached for this month (up to ' + manualLimit.max + '). Pro removes the limit.' };
       }
       manualLimit.recordUsage();
     }
@@ -68,8 +68,8 @@ export function makeTimeBill(config, ctx) {
 
   async function suggestRate(scope, opts) {
     opts = opts || {};
-    if (!aiLimit.canUse()) {
-      return { ok: false, error: 'AI rate-suggestion limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !aiLimit.canUse()) {
+      return { ok: false, error: 'AI rate-suggestion limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     if (opts.mock) {
       aiLimit.recordUsage();
@@ -126,7 +126,7 @@ export function makeTimeBill(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Time tracking</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($19) — coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($19)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Timer</h3>' +
@@ -169,6 +169,8 @@ export function makeTimeBill(config, ctx) {
         '<div data-x="list"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
     const renderLimits = () => {
       q('limits').textContent = 'Free limits this month — new projects: ' + manualLimit.remaining() + '/' + manualLimit.max +
         ' · AI: ' + aiLimit.remaining() + '/' + aiLimit.max + '.';
